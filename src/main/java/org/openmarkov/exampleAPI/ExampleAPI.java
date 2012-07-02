@@ -47,7 +47,7 @@ public class ExampleAPI {
 			VariableElimination variableElimination = new VariableElimination(probNet);
 
 			// Add the evidence to the algorithm
-			variableElimination.setPostResolutionEvidence(evidence.getFindings());
+			variableElimination.setPreResolutionEvidence(evidence);
 
 			// Obtain posterior probabilities
 			HashMap<Variable, TablePotential> result = variableElimination.getProbsAndUtilities();
