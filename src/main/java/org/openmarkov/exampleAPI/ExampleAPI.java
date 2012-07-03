@@ -17,7 +17,7 @@ import org.openmarkov.io.probmodel.PGMXWriter;
  * @author marias */
 public class ExampleAPI {
 	
-	public static void main() {
+	public static void main(String[] args) {
 		new ExampleAPI();
 	}
 	
