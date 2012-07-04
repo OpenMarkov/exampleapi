@@ -80,8 +80,10 @@ public class ExampleAPI {
 			// Use again the same algorithm but first we should change the pre resolution evidence
 			variableElimination.setPreResolutionEvidence(evidence);
 			
-			// Now we know the value of diseaseB, that is included in the evidence
-			variablesOfInterest.remove(diseaseB);
+			// Now we know the value of diseaseA, that is included in the evidence
+			variablesOfInterest.remove(diseaseA);
+			Variable Symptom = probNet.getVariable("Symptom");
+			variablesOfInterest.add(Symptom);
 			
 			// Invoke the algorithm
 			posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
