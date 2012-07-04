@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProbModelXML formatVersion="0.2.0">
+  <ProbNet type="BayesianNetwork">
+    <Variables>
+      <Variable name="Disease A" type="finiteStates" role="chance">
+        <Coordinates x="802" y="153" />
+        <AdditionalProperties>
+          <Property name="Relevance" value="5.0" />
+        </AdditionalProperties>
+        <Precision>0.01</Precision>
+        <States>
+          <State name="absent" />
+          <State name="present" />
+        </States>
+      </Variable>
+      <Variable name="Disease B" type="finiteStates" role="chance">
+        <Coordinates x="946" y="154" />
+        <AdditionalProperties>
+          <Property name="Relevance" value="5.0" />
+        </AdditionalProperties>
+        <Precision>0.01</Precision>
+        <States>
+          <State name="absent" />
+          <State name="present" />
+        </States>
+      </Variable>
+      <Variable name="Symptom" type="finiteStates" role="chance">
+        <Coordinates x="876" y="42" />
+        <AdditionalProperties>
+          <Property name="Relevance" value="5.0" />
+        </AdditionalProperties>
+        <Precision>0.01</Precision>
+        <States>
+          <State name="absent" />
+          <State name="present" />
+        </States>
+      </Variable>
+    </Variables>
+    <Links>
+      <Link directed="true">
+        <Variable name="Symptom" />
+        <Variable name="Disease A" />
+      </Link>
+      <Link directed="true">
+        <Variable name="Symptom" />
+        <Variable name="Disease B" />
+      </Link>
+    </Links>
+    <Potentials>
+      <Potential type="Table" role="conditionalProbability">
+        <Variables>
+          <Variable name="Disease A" />
+          <Variable name="Symptom" />
+        </Variables>
+        <Values>0.9 0.1 0.2 0.8</Values>
+      </Potential>
+      <Potential type="Table" role="conditionalProbability">
+        <Variables>
+          <Variable name="Disease B" />
+          <Variable name="Symptom" />
+        </Variables>
+        <Values>1.0 0.0 0.1 0.9</Values>
+      </Potential>
+      <Potential type="Table" role="conditionalProbability">
+        <Variables>
+          <Variable name="Symptom" />
+        </Variables>
+        <Values>0.8 0.2</Values>
+      </Potential>
+    </Potentials>
+  </ProbNet>
+  <Evidence>
+    <EvidenceCase />
+    <EvidenceCase />
+  </Evidence>
+</ProbModelXML>
+
