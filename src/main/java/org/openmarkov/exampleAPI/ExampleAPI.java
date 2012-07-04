@@ -1,18 +1,25 @@
 package org.openmarkov.exampleAPI;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
+import org.openmarkov.core.inference.InferenceAlgorithm;
 import org.openmarkov.core.model.network.EvidenceCase;
-import org.openmarkov.core.model.network.NetsFactory;
+import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.inference.variableElimination.VariableElimination;
 import org.openmarkov.io.probmodel.PGMXReader;
-import org.openmarkov.io.probmodel.PGMXWriter;
 
-/** This class contains minimal examples to use OpenMarkov as a library for:
- * opening probabilistic models, doing inference and showing the results. 
+/** This class contains an example of using OpenMarkov as an API for
+ * opening a probabilistic model, introducing evidence and showing the results
+ * of inference. More specifically, the model is a Bayesian network for
+ * the differential diagnosis of two diseases, A and B, based on a set
+ * of findings.
+ * 
+ * We assume that the network "two-diseases.pgmx" has been created using 
+ * OpenMarkov's GUI.
  * 
  * @author marias */
 public class ExampleAPI {
@@ -22,45 +29,83 @@ public class ExampleAPI {
 	}
 	
 	// Constants
-	final private String bayesNetworkName = "SmallBN-ABC.pgmx";
+	final private String bayesNetworkName = "two-diseases.pgmx";
 
 	// Constructor
 	public ExampleAPI() {
 		try {
-			// Create a Bayesian network
-			ProbNet small = NetsFactory.createBayesianNetworkABC();
-			
-			// Example to write the Bayesian Network
-			PGMXWriter.getUniqueInstance().writeProbNet(bayesNetworkName, small);
-			
-			// Example to load the previously written probNet
+			// Load the Bayesian network
 			ProbNet probNet = PGMXReader.getUniqueInstance().
 					loadProbNet(bayesNetworkName).getProbNet();
 			
-			// Create an evidence case
+			// An evidence case is composed of a set of findings
 			EvidenceCase evidence = new EvidenceCase();
-			// As we know that our probNet has a variable with name = A 
-			// and it has states: "present" and "absent", we can use this simple method 
-			evidence.addFinding(probNet, "A", "present");
 			
-			// Create object that contains the algorithm variable elimination and initialize it with the probNet
-			VariableElimination variableElimination = new VariableElimination(probNet);
+			// The first finding we introduce is the presence
+			// of the symptom 
+			evidence.addFinding(probNet, "Symptom", "present");
+			
+			// Create an instance of the inference algorithm
+			// In this example, we use the variable elimination algorithm
+			InferenceAlgorithm variableElimination = new VariableElimination(probNet);
 
 			// Add the evidence to the algorithm
+			// The resolution of the network consists of finding the
+			// optimal policies. 
+			// In the case of a model that does not contain decision nodes
+			// (for example, a Bayesian network), there is no difference between
+			// pre-resolution and post-resolution evidence, but if the model
+			// contained decision nodes (for example, an influence diagram)
+			// evidence introduced before resolving the network is treated 
+			// differently from that introduce afterwards.
 			variableElimination.setPreResolutionEvidence(evidence);
 
-			// Obtain posterior probabilities
-			HashMap<Variable, TablePotential> result = variableElimination.getProbsAndUtilities();
+			// We are interested in the posterior probabilities of the diseases
+			Variable diseaseA = probNet.getVariable("Disease A");
+			Variable diseaseB = probNet.getVariable("Disease B");
+			ArrayList<Variable> variablesOfInterest = new ArrayList<Variable>();
+			variablesOfInterest.add(diseaseA);
+			variablesOfInterest.add(diseaseB);
 			
-			// Print results
-			for (Variable variable : result.keySet()) {
-				System.out.println(result.get(variable));
-			}
+			// Compute the posterior probabilities
+			HashMap<Variable, TablePotential> posteriorProbabilities = 
+					variableElimination.getProbsAndUtilities();
+			
+			printResults(evidence, variablesOfInterest, posteriorProbabilities);
+			
+			// Do inference again with more evidence
+			evidence.addFinding(probNet, "Disease A", "absent");
+			
+			// Use again the same algorithm but first we should change the pre resolution evidence
+			variableElimination.setPreResolutionEvidence(evidence);
+			
+			// Now we know the value of diseaseB, that is included in the evidence
+			variablesOfInterest.remove(diseaseB);
+			
+			// Invoke the algorithm
+			posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
+			
+			printResults(evidence, variablesOfInterest, posteriorProbabilities);
+
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
 		}		
 	}
 	
-	// Methods
+	/** @param evidence. <code>EvidenceCase</code>
+	 * @param variablesOfInterest. <code>ArrayList</code> of <code>Variable</code>
+	 * @param posteriorProbabilities. <code>HashMap</code> of <code>Variable</code> and <code>TablePotential</code> */
+	public void printResults(EvidenceCase evidence, ArrayList<Variable> variablesOfInterest, 
+			HashMap<Variable, TablePotential> posteriorProbabilities) {
+		System.out.println("Evidence:");
+		for (Finding finding : evidence.getFindings()) {
+			System.out.println(finding);
+		}
+		System.out.println("Posterior probabilities:");
+		for (Variable variable : variablesOfInterest) {
+			System.out.println(posteriorProbabilities.get(variable));
+		}
+		System.out.println();
+	}
 }
