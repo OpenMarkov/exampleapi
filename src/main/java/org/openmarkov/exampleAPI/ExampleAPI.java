@@ -75,6 +75,7 @@ public class ExampleAPI {
 			
 			// Do inference again with more evidence
 			evidence.addFinding(probNet, "Disease A", "absent");
+			evidence.removeFinding("Symptom");
 			
 			// Use again the same algorithm but first we should change the pre resolution evidence
 			variableElimination.setPreResolutionEvidence(evidence);
