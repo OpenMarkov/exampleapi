@@ -3,7 +3,7 @@
   <ProbNet type="BayesianNetwork">
     <Variables>
       <Variable name="Disease A" type="finiteStates" role="chance">
-        <Coordinates x="802" y="153" />
+        <Coordinates x="569" y="203" />
         <AdditionalProperties>
           <Property name="Relevance" value="5.0" />
         </AdditionalProperties>
@@ -14,7 +14,7 @@
         </States>
       </Variable>
       <Variable name="Disease B" type="finiteStates" role="chance">
-        <Coordinates x="946" y="154" />
+        <Coordinates x="1166" y="269" />
         <AdditionalProperties>
           <Property name="Relevance" value="5.0" />
         </AdditionalProperties>
@@ -71,7 +71,9 @@
   </ProbNet>
   <Evidence>
     <EvidenceCase />
-    <EvidenceCase />
+    <EvidenceCase>
+      <EvidenceCase variable="Symptom" state="absent" />
+    </EvidenceCase>
   </Evidence>
 </ProbModelXML>
 
