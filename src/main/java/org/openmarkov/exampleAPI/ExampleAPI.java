@@ -13,6 +13,8 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.inference.variableElimination.VariableElimination;
 import org.openmarkov.io.probmodel.PGMXReader;
+import org.openmarkov.core.exception.InvalidStateException;
+import org.openmarkov.core.gui.util.Utilities;
 
 /** This class contains an example of using OpenMarkov as an API for
  * opening a probabilistic model, introducing evidence and showing the results
@@ -31,13 +33,14 @@ public class ExampleAPI {
 	}
 	
 	// Constants
-	final private String bayesNetworkName = "two-diseases.pgmx";
+	final private String bayesNetworkName = "BN-two-diseases.pgmx";
 
 	// Constructor
 	public ExampleAPI() {
 		try {
 			// Localize network path
 			InputStream file = getClass().getClassLoader ().getResourceAsStream (bayesNetworkName);
+			
 			// Load the Bayesian network
 			ProbNet probNet = PGMXReader.getUniqueInstance().
 					loadProbNet(file, bayesNetworkName).getProbNet();
@@ -65,8 +68,8 @@ public class ExampleAPI {
 			variableElimination.setPreResolutionEvidence(evidence);
 
 			// We are interested in the posterior probabilities of the diseases
-			Variable diseaseA = probNet.getVariable("Disease A");
-			Variable diseaseB = probNet.getVariable("Disease B");
+			Variable diseaseA = probNet.getVariable("Virus A");
+			Variable diseaseB = probNet.getVariable("Virus B");
 			ArrayList<Variable> variablesOfInterest = new ArrayList<Variable>();
 			variablesOfInterest.add(diseaseA);
 			variablesOfInterest.add(diseaseB);
@@ -78,7 +81,7 @@ public class ExampleAPI {
 			printResults(evidence, variablesOfInterest, posteriorProbabilities);
 			
 			// Do inference again with more evidence
-			evidence.addFinding(probNet, "Disease A", "absent");
+			evidence.addFinding(probNet, "Virus A", "absent");
 			evidence.removeFinding("Symptom");
 			
 			// Use again the same algorithm but first we should change the pre resolution evidence
@@ -107,11 +110,23 @@ public class ExampleAPI {
 			HashMap<Variable, TablePotential> posteriorProbabilities) {
 		System.out.println("Evidence:");
 		for (Finding finding : evidence.getFindings()) {
-			System.out.println(finding);
+			System.out.print("  " + finding.getVariable() + ": ");
+			System.out.println(finding.getState());
 		}
-		System.out.println("Posterior probabilities:");
+		System.out.println("Posterior probabilities: ");
 		for (Variable variable : variablesOfInterest) {
-			System.out.println(posteriorProbabilities.get(variable));
+			double value;
+			TablePotential posteriorProbabilitiesPotential = posteriorProbabilities.get(variable);
+			System.out.print("  " + variable + ": ");
+			int indexState = -1;
+			try {
+				indexState = variable.getStateIndex("present");
+				value = posteriorProbabilitiesPotential.values[indexState];
+				System.out.println(Utilities.roundedString(value, "0.001"));
+			} catch (InvalidStateException e) {
+				System.err.println("present state not exists");
+				e.printStackTrace();
+			}
 		}
 		System.out.println();
 	}

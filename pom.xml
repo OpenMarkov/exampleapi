@@ -58,6 +58,12 @@
 
 		<dependency>
 			<groupId>org.openmarkov</groupId>
+			<artifactId>org.openmarkov.core.gui</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.openmarkov</groupId>
 			<artifactId>org.openmarkov.inference.variableElimination</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
