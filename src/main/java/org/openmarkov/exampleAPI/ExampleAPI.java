@@ -33,7 +33,7 @@ public class ExampleAPI {
 	}
 	
 	// Constants
-	final private String bayesNetworkName = "BN-two-diseases.pgmx";
+	final private String bayesNetworkName = "two-diseases.pgmx";
 
 	// Constructor
 	public ExampleAPI() {
