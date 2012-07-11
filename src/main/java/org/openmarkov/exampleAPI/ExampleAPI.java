@@ -1,7 +1,7 @@
 package org.openmarkov.exampleAPI;
 
 import java.io.File;
-import java.net.URL;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -37,15 +37,10 @@ public class ExampleAPI {
 	public ExampleAPI() {
 		try {
 			// Localize network path
-			URL url = getClass().getClassLoader ().getResource (bayesNetworkName);
-			File file = new File(url.getPath());
-			String absolutePath = file.getAbsolutePath();
-			String rootPath = absolutePath.substring(0, absolutePath.length() - bayesNetworkName.length());
-
-			
+			InputStream file = getClass().getClassLoader ().getResourceAsStream (bayesNetworkName);
 			// Load the Bayesian network
 			ProbNet probNet = PGMXReader.getUniqueInstance().
-					loadProbNet(rootPath + bayesNetworkName).getProbNet();
+					loadProbNet(file, bayesNetworkName).getProbNet();
 			
 			// An evidence case is composed of a set of findings
 			EvidenceCase evidence = new EvidenceCase();
