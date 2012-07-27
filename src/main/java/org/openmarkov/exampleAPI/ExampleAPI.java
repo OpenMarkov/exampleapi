@@ -43,8 +43,8 @@ public class ExampleAPI {
 					getResourceAsStream (bayesNetworkName);
 			
 			// Load the Bayesian network
-			ProbNet probNet = PGMXReader.getUniqueInstance().
-					loadProbNet(file, bayesNetworkName).getProbNet();
+			PGMXReader pgmxReader = new PGMXReader();
+			ProbNet probNet = pgmxReader.loadProbNet(file, bayesNetworkName).getProbNet();
 			
 			// An evidence case is composed of a set of findings
 			EvidenceCase evidence = new EvidenceCase();
