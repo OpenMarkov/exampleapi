@@ -1,7 +1,6 @@
 package org.openmarkov.exampleAPI;
 
 import java.io.InputStream;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -14,6 +13,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.inference.variableElimination.VariableElimination;
 import org.openmarkov.io.probmodel.PGMXReader;
 import org.openmarkov.core.exception.InvalidStateException;
+import org.openmarkov.core.gui.util.Utilities;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
  * https://bitbucket.org/cisiad/org.openmarkov.exampleapi,
@@ -111,162 +111,30 @@ public class ExampleAPI {
 	 * is mapped onto a <code>TablePotential</code> containing its posterior probability */
 	public void printResults(EvidenceCase evidence, ArrayList<Variable> variablesOfInterest, 
 			HashMap<Variable, TablePotential> posteriorProbabilities) {
+		// Print the findings
 		System.out.println("Evidence:");
 		for (Finding finding : evidence.getFindings()) {
 			System.out.print("  " + finding.getVariable() + ": ");
 			System.out.println(finding.getState());
 		}
+		// Print the posterior probability of the state "present" of each variable of interest
 		System.out.println("Posterior probabilities: ");
 		for (Variable variable : variablesOfInterest) {
 			double value;
 			TablePotential posteriorProbabilitiesPotential = posteriorProbabilities.get(variable);
 			System.out.print("  " + variable + ": ");
-			int indexState = -1;
+			int stateIndex = -1;
 			try {
-				indexState = variable.getStateIndex("present");
-				value = posteriorProbabilitiesPotential.values[indexState];
-				System.out.println(roundedString(value, "0.001"));
+				stateIndex = variable.getStateIndex("present");
+				value = posteriorProbabilitiesPotential.values[stateIndex];
+				System.out.println(Utilities.roundedString(value, "0.001"));
 			} catch (InvalidStateException e) {
-				System.err.println("present state not exists");
+				System.err.println("State \"present\" not found for variable \"" 
+						   + variable.getName() + "\".");
 				e.printStackTrace();
 			}
 		}
 		System.out.println();
 	}
-
-
-	/** Returns a <code>String</code> of the value rounded to the precision and
-	 * with the exact number of decimals; for example, 3.4 with precision 0.001
-	 * is "3.400".
-	 *
-	 * @param valuetwo-diseases.pgmx
-	 *            the value to be rounded
-	 * @param precisionString
-	 *            a <code>String</code>, such as "10", "1", "0.25", or "0.001".
-	 * @return rounded value string */
-
-	public static String roundedString(double value, String precisionString) {
-		int numDecimals;
-		String pointPrecisionString = "";
-		int indexE = precisionString.indexOf('E');
-		if (indexE != -1) {
-			numDecimals = Integer.parseInt(precisionString.substring(indexE +2, indexE +3));
-
-			pointPrecisionString = "0.";
-			for (int i=0; i<numDecimals-1; i++) {
-				pointPrecisionString += "0";
-			}
-			pointPrecisionString += "1";
-
-		} else {
-
-			if (precisionString.indexOf(',') == -1 && precisionString.indexOf('.') != -1) {
-				precisionString = precisionString.replace('.', ',');
-			}
-			// place of decimal point in precisionString
-			int decimalPoint = precisionString.indexOf(',');
-			int one = precisionString.indexOf('1');
-			if (decimalPoint != -1 && one != -1) {
-				numDecimals = one - decimalPoint ;
-			} else {
-				numDecimals = -1;
-			}
-			pointPrecisionString = precisionString.replace(',', '.');
-		}
-		double precision = Double.valueOf(pointPrecisionString);
-		double roundedValue = Math.round(value / precision) * precision;
-		// number of decimals in precisionString
-
-
-		String roundedString = Double.toString(roundedValue);
-		if (roundedString.indexOf('.') == -1) {
-			roundedString += ",0";
-		} else {
-			roundedString = roundedString.replace('.', ',');
-		}
-		// place of decimal point in roundedString
-
-		int roundedStringDecimalPlace = roundedString.indexOf(',');
-		int finalLength = roundedStringDecimalPlace + numDecimals + 1;
-		if (finalLength <= roundedString.length()) {
-			roundedString = roundedString.substring(0, finalLength);
-		} else {
-			while (finalLength > roundedString.length()) {
-				roundedString += "0";
-			}
-		}
-		if (roundedString.indexOf('.') == -1 && roundedString.indexOf(',') != -1) {
-			roundedString = roundedString.replace(',', '.');
-		}
-		return roundedString;
-	}
-
-	/**
-	 * @param value. <code>double</code>
-	 * @param precision. <code>String</code>
-	 * @return rounded value with the given precision
-	 */
-	public static double roundWithPrecision(double value, String precision){
-
-		double valueRounded;
-		String rounded;
-		//double scale;
-		int numDecimals;
-		if (precision.equals("0.25") || precision.equals("0.5")) {
-			double doublePrecision = Double.valueOf(precision);
-			double roundedValue = Math.round(value / doublePrecision) * doublePrecision;
-			rounded = Double.toString(roundedValue);
-			int precisionStringDecimalPlace = precision.indexOf('.');
-			if (precisionStringDecimalPlace != -1) {
-				numDecimals = precision.length()
-						- precisionStringDecimalPlace - 1;
-			} else {
-				numDecimals = -1;
-			}
-		} else {
-
-			int indexE = precision.indexOf('E');
-			if (indexE != -1) {
-				numDecimals = Integer.parseInt(precision.substring(indexE +2, indexE +3));
-			} else {
-				int decimalPoint = precision.indexOf('.');
-				int one = precision.indexOf('1');
-				if (decimalPoint != -1 && one != -1) {
-					numDecimals = one - decimalPoint ;
-				} else {
-					numDecimals = 0;
-				}
-			}
-
-			String pattern = "#.";
-			for (int i = 0; i<numDecimals; i++) {
-				pattern += "#";
-			}
-			DecimalFormat df = new DecimalFormat(pattern);
-			rounded = df.format(value);
-		}
-
-		int roundedStringDecimalPlace = rounded.indexOf(',');
-		if (roundedStringDecimalPlace == -1 && rounded.indexOf('.') == -1) {
-			rounded += ",0";
-		} else if (rounded.indexOf('.') != -1) {
-			rounded = rounded.replace(".", ",");
-		}
-		roundedStringDecimalPlace = rounded.indexOf(',');
-		int finalLength = roundedStringDecimalPlace + numDecimals + 1;
-		if (finalLength <= rounded.length()) {
-			rounded = rounded.substring(0, finalLength);
-		} else {
-			while (finalLength > rounded.length()) {
-				rounded += "0";
-			}
-		}
-		rounded = rounded.replace(',', '.');
-		valueRounded = Double.valueOf(rounded).doubleValue();
-
-
-		return valueRounded;
-	}
-
 
 }
