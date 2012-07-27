@@ -58,27 +58,15 @@
 
 		<dependency>
 			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.inference.variableElimination</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
-
-        <dependency>
-            <groupId>org.openmarkov</groupId>
-            <artifactId>org.openmarkov.inference.likelihoodWeighting</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-        </dependency>
-
-		<dependency>
-			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.inference.heuristic.canoAndMoral</artifactId>
+			<artifactId>org.openmarkov.core.gui</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
 		
 		<dependency>
 			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.inference.heuristic.simpleElimination</artifactId>
+			<artifactId>org.openmarkov.inference.variableElimination</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
-		</dependency>		
+		</dependency>
 
 		<dependency>
 			<groupId>org.openmarkov</groupId>
@@ -103,11 +91,7 @@
 			<artifactId>jdom</artifactId>
 			<version>1.1</version>
 		</dependency>
-		<dependency>
-			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.core.gui</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
+
 	</dependencies>
 
 	<repositories>
