@@ -3,7 +3,7 @@
   <groupId>org.openmarkov</groupId>
   <artifactId>org.openmarkov.exampleAPI</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <name>or.openmarkov.exampleAPI</name>
+  <name>org.openmarkov.exampleAPI</name>
 	<description>Example API</description>
 
 	<properties>
