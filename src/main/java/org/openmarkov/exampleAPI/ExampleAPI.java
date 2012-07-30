@@ -13,7 +13,7 @@ import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.inference.variableElimination.VariableElimination;
 import org.openmarkov.io.probmodel.PGMXReader;
 import org.openmarkov.core.exception.InvalidStateException;
-import org.openmarkov.core.gui.util.Utilities;
+import org.openmarkov.core.model.network.UtilStrings;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
  * https://bitbucket.org/cisiad/org.openmarkov.exampleapi,
@@ -127,7 +127,7 @@ public class ExampleAPI {
 			try {
 				stateIndex = variable.getStateIndex("present");
 				value = posteriorProbabilitiesPotential.values[stateIndex];
-				System.out.println(Utilities.roundedString(value, "0.001"));
+				System.out.println(UtilStrings.roundedString(value, "0.001"));
 			} catch (InvalidStateException e) {
 				System.err.println("State \"present\" not found for variable \"" 
 						   + variable.getName() + "\".");
