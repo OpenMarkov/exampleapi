@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.openmarkov</groupId>
   <artifactId>org.openmarkov.exampleAPI</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.1.0</version>
   <name>org.openmarkov.exampleAPI</name>
 	<description>Example API</description>
 
@@ -54,7 +54,7 @@
 			<!-- The algorithm used for inference in this example -->
 			<groupId>org.openmarkov</groupId>
 			<artifactId>org.openmarkov.inference.variableElimination</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>0.1.0</version>
 		</dependency>
 
 		<dependency>
@@ -62,45 +62,38 @@
 			<!-- See http://www.cisiad.uned.es/ProbModelXML -->
 			<groupId>org.openmarkov</groupId>
 			<artifactId>org.openmarkov.io.probmodelxml</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>0.1.0</version>
 		</dependency>
 
 	</dependencies>
 
-	<repositories>
-	
-		<repository>
-			<id>release</id>
-			<name>OpenMarkov</name>
-			<url>http://nexus.openmarkov.org/content/repositories/releases</url>
-			<layout>default</layout>
-		</repository>
-		
-		<repository>
-			<id>snapshots</id>
-			<name>OpenMarkov Snapshots</name>
-			<url>http://nexus.openmarkov.org/content/repositories/snapshots/</url>
-			<layout>default</layout>
-		</repository>
-		
-	</repositories>
-
-	<distributionManagement>
-	
-		<repository>
-			<id>releases</id>
-			<name>Releases</name>
-			<uniqueVersion>false</uniqueVersion>
-			<url>http://nexus.openmarkov.org/content/repositories/releases</url>
-		</repository>
-		
-		<snapshotRepository>
-			<id>snapshots</id>
-			<name>Snapshots</name>
-			<uniqueVersion>true</uniqueVersion>
-			<url>http://nexus.openmarkov.org/content/repositories/snapshots/</url>
-		</snapshotRepository>
-		
-	</distributionManagement>
+    <repositories>
+        <repository>
+            <id>release</id>
+            <name>OpenMarkov</name>
+            <url>http://openmarkov.org:8081/nexus/content/repositories/releases</url>
+            <layout>default</layout>
+        </repository>
+        <repository>
+            <id>snapshots</id>
+            <name>OpenMarkov Snapshots</name>
+            <url>http://openmarkov.org:8081/nexus/content/repositories/snapshots/</url>
+            <layout>default</layout>
+        </repository>
+    </repositories>
+    <distributionManagement>
+        <repository>
+            <uniqueVersion>false</uniqueVersion>
+            <id>releases</id>
+            <name>Releases</name>
+            <url>http://openmarkov.org:8081/nexus/content/repositories/releases</url>
+        </repository>
+        <snapshotRepository>
+            <uniqueVersion>true</uniqueVersion>
+            <id>snapshots</id>
+            <name>Snapshots</name>
+            <url>http://openmarkov.org:8081/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
 
 </project>
