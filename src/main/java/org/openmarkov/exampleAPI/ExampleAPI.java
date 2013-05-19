@@ -4,16 +4,16 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.inference.InferenceAlgorithm;
 import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.Util;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.inference.variableElimination.VariableElimination;
 import org.openmarkov.io.probmodel.PGMXReader;
-import org.openmarkov.core.exception.InvalidStateException;
-import org.openmarkov.core.model.network.UtilStrings;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
  * https://bitbucket.org/cisiad/org.openmarkov.exampleapi,
@@ -127,7 +127,7 @@ public class ExampleAPI {
 			try {
 				stateIndex = variable.getStateIndex("present");
 				value = posteriorProbabilitiesPotential.values[stateIndex];
-				System.out.println(UtilStrings.roundedString(value, "0.001"));
+				System.out.println(Util.roundedString(value, "0.001"));
 			} catch (InvalidStateException e) {
 				System.err.println("State \"present\" not found for variable \"" 
 						   + variable.getName() + "\".");
