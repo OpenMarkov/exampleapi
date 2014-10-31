@@ -1,8 +1,9 @@
 package org.openmarkov.exampleAPI;
 
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.inference.InferenceAlgorithm;
@@ -79,12 +80,10 @@ public class ExampleAPI {
 			// We are interested in the posterior probabilities of the diseases
 			Variable disease1 = probNet.getVariable("Disease 1");
 			Variable disease2 = probNet.getVariable("Disease 2");
-			ArrayList<Variable> variablesOfInterest = new ArrayList<Variable>();
-			variablesOfInterest.add(disease1);
-			variablesOfInterest.add(disease2);
+			List<Variable> variablesOfInterest = Arrays.asList(disease1,disease2);
 
 			// Compute the posterior probabilities
-			HashMap<Variable, TablePotential> posteriorProbabilities = 
+			Map<Variable, TablePotential> posteriorProbabilities = 
 					variableElimination.getProbsAndUtilities();
 
 			// Print the posterior probabilities on the standard output
@@ -105,12 +104,12 @@ public class ExampleAPI {
 
 	/** Print the posterior probabilities of the variables of interest on the standard output
 	 * @param evidence. <code>EvidenceCase</code> The set of observed findings
-	 * @param variablesOfInterest. <code>ArrayList</code> of <code>Variable</code> The variables
+	 * @param variablesOfInterest. <code>List</code> of <code>Variable</code> The variables
 	 *  whoseposterior probability we are interested in
 	 * @param posteriorProbabilities. <code>HashMap</code>. Each <code>Variable</code> 
 	 * is mapped onto a <code>TablePotential</code> containing its posterior probability */
-	public void printResults(EvidenceCase evidence, ArrayList<Variable> variablesOfInterest, 
-			HashMap<Variable, TablePotential> posteriorProbabilities) {
+	public void printResults(EvidenceCase evidence, List<Variable> variablesOfInterest, 
+			Map<Variable, TablePotential> posteriorProbabilities) {
 		// Print the findings
 		System.out.println("Evidence:");
 		for (Finding finding : evidence.getFindings()) {
