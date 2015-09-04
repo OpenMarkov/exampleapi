@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.Map;
 
 import org.openmarkov.core.exception.InvalidStateException;
-import org.openmarkov.core.inference.InferenceAlgorithm;
+import org.openmarkov.core.inference.tasks.PosteriorValues;
 import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Util;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
-import org.openmarkov.inference.variableElimination.VariableElimination;
+import org.openmarkov.inference.tasks.VariableElimination.VEPosteriorValues;
 import org.openmarkov.io.probmodel.PGMXReader;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
@@ -39,13 +39,11 @@ public class ExampleAPI {
 		new ExampleAPI();
 	}
 
-	// Constants
-	final private String bayesNetworkName = "BN-two-diseases.pgmx";
-
 	// Constructor
 	public ExampleAPI() {
 		try {
 			// Open the file containing the network
+			String bayesNetworkName = "BN-two-diseases.pgmx";
 			InputStream file = getClass().getClassLoader ().
 					getResourceAsStream (bayesNetworkName);
 
@@ -64,7 +62,8 @@ public class ExampleAPI {
 
 			// Create an instance of the inference algorithm
 			// In this example, we use the variable elimination algorithm
-			InferenceAlgorithm variableElimination = new VariableElimination(probNet);
+			//InferenceAlgorithm variableElimination = new VariableElimination(probNet);
+
 
 			// Add the evidence to the algorithm
 			// The resolution of the network consists of finding the
@@ -75,16 +74,22 @@ public class ExampleAPI {
 			// contained decision nodes (for example, an influence diagram)
 			// evidence introduced before resolving the network is treated 
 			// differently from that introduce afterwards.
-			variableElimination.setPreResolutionEvidence(evidence);
+			//variableElimination.setPreResolutionEvidence(evidence);
 
 			// We are interested in the posterior probabilities of the diseases
 			Variable disease1 = probNet.getVariable("Disease 1");
 			Variable disease2 = probNet.getVariable("Disease 2");
-			List<Variable> variablesOfInterest = Arrays.asList(disease1,disease2);
+			List<Variable> variablesOfInterest = Arrays.asList(disease1, disease2);
+
+			PosteriorValues posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase());
+
 
 			// Compute the posterior probabilities
-			Map<Variable, TablePotential> posteriorProbabilities = 
-					variableElimination.getProbsAndUtilities();
+			//Map<Variable, TablePotential> posteriorProbabilities =
+			//		variableElimination.getProbsAndUtilities();
+
+			Map<Variable, TablePotential> posteriorProbabilities =
+					posteriorValues.getPosteriorValues();
 
 			// Print the posterior probabilities on the standard output
 			printResults(evidence, variablesOfInterest, posteriorProbabilities);
@@ -93,7 +98,13 @@ public class ExampleAPI {
 			// (We see that the presence of the sign confirms the presence
 			// of Disease 1 with high probability and explains away Disease 2)
 			evidence.addFinding(probNet, "Sign", "present");
-			posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
+
+			posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase());
+
+			//posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
+			posteriorProbabilities = posteriorValues.getPosteriorValues();
+
+
 			printResults(evidence, variablesOfInterest, posteriorProbabilities);
 
 		} catch (Exception e) {
@@ -103,10 +114,10 @@ public class ExampleAPI {
 	}
 
 	/** Print the posterior probabilities of the variables of interest on the standard output
-	 * @param evidence. <code>EvidenceCase</code> The set of observed findings
-	 * @param variablesOfInterest. <code>List</code> of <code>Variable</code> The variables
-	 *  whoseposterior probability we are interested in
-	 * @param posteriorProbabilities. <code>HashMap</code>. Each <code>Variable</code> 
+	 * @param evidence <code>EvidenceCase</code> The set of observed findings
+	 * @param variablesOfInterest <code>List</code> of <code>Variable</code> The variables
+	 *  whose posterior probability we are interested in
+	 * @param posteriorProbabilities <code>HashMap</code>. Each <code>Variable</code>
 	 * is mapped onto a <code>TablePotential</code> containing its posterior probability */
 	public void printResults(EvidenceCase evidence, List<Variable> variablesOfInterest, 
 			Map<Variable, TablePotential> posteriorProbabilities) {
@@ -122,7 +133,7 @@ public class ExampleAPI {
 			double value;
 			TablePotential posteriorProbabilitiesPotential = posteriorProbabilities.get(variable);
 			System.out.print("  " + variable + ": ");
-			int stateIndex = -1;
+			int stateIndex;
 			try {
 				stateIndex = variable.getStateIndex("present");
 				value = posteriorProbabilitiesPotential.values[stateIndex];
