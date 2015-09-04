@@ -81,7 +81,7 @@ public class ExampleAPI {
 			Variable disease2 = probNet.getVariable("Disease 2");
 			List<Variable> variablesOfInterest = Arrays.asList(disease1, disease2);
 
-			PosteriorValues posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase());
+			PosteriorValues posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
 
 
 			// Compute the posterior probabilities
@@ -99,7 +99,7 @@ public class ExampleAPI {
 			// of Disease 1 with high probability and explains away Disease 2)
 			evidence.addFinding(probNet, "Sign", "present");
 
-			posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase());
+			posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
 
 			//posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
 			posteriorProbabilities = posteriorValues.getPosteriorValues();
