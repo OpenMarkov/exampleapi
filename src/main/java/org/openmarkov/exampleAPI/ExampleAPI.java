@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.Map;
 
 import org.openmarkov.core.exception.InvalidStateException;
-import org.openmarkov.core.inference.tasks.PosteriorValues;
+import org.openmarkov.core.inference.tasks.Propagation;
 import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Util;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
-import org.openmarkov.inference.tasks.VariableElimination.VEPosteriorValues;
+import org.openmarkov.inference.tasks.VariableElimination.VEPropagation;
 import org.openmarkov.io.probmodel.PGMXReader;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
@@ -81,7 +81,7 @@ public class ExampleAPI {
 			Variable disease2 = probNet.getVariable("Disease 2");
 			List<Variable> variablesOfInterest = Arrays.asList(disease1, disease2);
 
-			PosteriorValues posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
+			Propagation propagation = new VEPropagation(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
 
 
 			// Compute the posterior probabilities
@@ -89,7 +89,7 @@ public class ExampleAPI {
 			//		variableElimination.getProbsAndUtilities();
 
 			Map<Variable, TablePotential> posteriorProbabilities =
-					posteriorValues.getPosteriorValues();
+					propagation.getPosteriorValues();
 
 			// Print the posterior probabilities on the standard output
 			printResults(evidence, variablesOfInterest, posteriorProbabilities);
@@ -99,10 +99,10 @@ public class ExampleAPI {
 			// of Disease 1 with high probability and explains away Disease 2)
 			evidence.addFinding(probNet, "Sign", "present");
 
-			posteriorValues = new VEPosteriorValues(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
+			propagation = new VEPropagation(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
 
 			//posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
-			posteriorProbabilities = posteriorValues.getPosteriorValues();
+			posteriorProbabilities = propagation.getPosteriorValues();
 
 
 			printResults(evidence, variablesOfInterest, posteriorProbabilities);
