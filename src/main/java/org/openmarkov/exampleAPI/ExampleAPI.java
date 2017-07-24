@@ -14,7 +14,7 @@ import org.openmarkov.core.model.network.Util;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.inference.tasks.VariableElimination.VEPropagation;
-import org.openmarkov.io.probmodel.PGMXReader;
+import org.openmarkov.io.probmodel.reader.PGMXReader;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
  * https://bitbucket.org/cisiad/org.openmarkov.exampleapi,
@@ -40,7 +40,7 @@ public class ExampleAPI {
 	}
 
 	// Constructor
-	public ExampleAPI() {
+    private ExampleAPI() {
 		try {
 			// Open the file containing the network
 			String bayesNetworkName = "BN-two-diseases.pgmx";
@@ -49,7 +49,7 @@ public class ExampleAPI {
 
 			// Load the Bayesian network
 			PGMXReader pgmxReader = new PGMXReader();
-			ProbNet probNet = pgmxReader.loadProbNet(file, bayesNetworkName).getProbNet();
+			ProbNet probNet = pgmxReader.loadProbNet(bayesNetworkName, file);
 
 
 			// Create an evidence case
@@ -119,8 +119,8 @@ public class ExampleAPI {
 	 *  whose posterior probability we are interested in
 	 * @param posteriorProbabilities <code>HashMap</code>. Each <code>Variable</code>
 	 * is mapped onto a <code>TablePotential</code> containing its posterior probability */
-	public void printResults(EvidenceCase evidence, List<Variable> variablesOfInterest, 
-			Map<Variable, TablePotential> posteriorProbabilities) {
+    private void printResults(EvidenceCase evidence, List<Variable> variablesOfInterest,
+                              Map<Variable, TablePotential> posteriorProbabilities) {
 		// Print the findings
 		System.out.println("Evidence:");
 		for (Finding finding : evidence.getFindings()) {
