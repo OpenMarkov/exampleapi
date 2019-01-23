@@ -1,96 +1,21 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>org.openmarkov</groupId>
-  <artifactId>org.openmarkov.exampleAPI</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
-  <name>org.openmarkov.exampleAPI</name>
-	<description>Example API</description>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+		
+		<parent>
+        <groupId>org.openmarkov</groupId>
+        <artifactId>org.openmarkov</artifactId>
+        <version>0.3.0-SNAPSHOT</version>
+    </parent>
 
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
-
-	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-assembly-plugin</artifactId>
-				<version>2.2.2</version>
-				<configuration>
-					<descriptorRefs>
-						<descriptorRef>jar-with-dependencies</descriptorRef>
-					</descriptorRefs>
-                    <archive>
-                        <manifest>
-                            <mainClass>org.openmarkov.exampleAPI.ExampleAPI</mainClass>
-                        </manifest>
-                    </archive>					
-					<appendAssemblyId>false</appendAssemblyId>
-				</configuration>
-				<executions>
-					<execution>
-						<id>make-assembly</id> <!-- this is used for inheritance merges -->
-						<phase>package</phase> <!-- bind to the packaging phase -->
-						<goals>
-							<goal>single</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>2.3.2</version>
-                <configuration>
-                    <source>1.7</source>
-                    <target>1.7</target>
-                </configuration>
-            </plugin>			
-		</plugins>
-	</build>
-
+		<artifactId>org.openmarkov.exampleAPI</artifactId>
+    <version>0.3.0-SNAPSHOT</version>
+		
 	<dependencies>
-		<dependency>
-			<!-- The algorithm used for inference in this example -->
-			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.inference.tasks</artifactId>
-			<version>0.2.0-SNAPSHOT</version>
-		</dependency>
-		<dependency>
-			<!-- The parser used to read the network BN-two-diseases.pgmx. -->
-			<!-- See http://www.cisiad.uned.es/ProbModelXML -->
-			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.io.probmodelxml</artifactId>
-			<version>0.1.6-SNAPSHOT</version>
-		</dependency>
+        <dependency>
+            <groupId>org.openmarkov</groupId>
+            <artifactId>org.openmarkov.full</artifactId>
+            <version>0.3.0-SNAPSHOT</version>
+        </dependency>
 	</dependencies>
-
-    <repositories>
-        <repository>
-            <id>release</id>
-            <name>OpenMarkov</name>
-            <url>http://openmarkov.org:8081/nexus/content/repositories/releases</url>
-            <layout>default</layout>
-        </repository>
-        <repository>
-            <id>snapshots</id>
-            <name>OpenMarkov Snapshots</name>
-            <url>http://openmarkov.org:8081/nexus/content/repositories/snapshots/</url>
-            <layout>default</layout>
-        </repository>
-    </repositories>
-    <distributionManagement>
-        <repository>
-            <uniqueVersion>false</uniqueVersion>
-            <id>releases</id>
-            <name>Releases</name>
-            <url>http://openmarkov.org:8081/nexus/content/repositories/releases</url>
-        </repository>
-        <snapshotRepository>
-            <uniqueVersion>true</uniqueVersion>
-            <id>snapshots</id>
-            <name>Snapshots</name>
-            <url>http://openmarkov.org:8081/nexus/content/repositories/snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
-
 </project>
