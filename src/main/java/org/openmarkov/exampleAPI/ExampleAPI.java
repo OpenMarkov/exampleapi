@@ -1,10 +1,12 @@
 package org.openmarkov.exampleAPI;
 
+import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
 import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.inference.tasks.Propagation;
 import org.openmarkov.core.model.network.EvidenceCase;
@@ -13,8 +15,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Util;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.TablePotential;
-import org.openmarkov.inference.tasks.VariableElimination.VEPropagation;
-import org.openmarkov.io.probmodel.PGMXReader;
+import org.openmarkov.io.probmodel.reader.PGMXReader_0_2;
 
 /** The repository org.openmarkov.exampleAPI, stored in 
  * https://bitbucket.org/cisiad/org.openmarkov.exampleapi,
@@ -31,8 +32,8 @@ import org.openmarkov.io.probmodel.PGMXReader;
  * observe the posterior probability of each disease given two different
  * sets of findings.
  * 
- * @author marias 
- * @author fjdiez */
+ *
+ */
 public class ExampleAPI {
 
 	public static void main(String[] args) {
@@ -43,69 +44,72 @@ public class ExampleAPI {
 	public ExampleAPI() {
 		try {
 			// Open the file containing the network
-			String bayesNetworkName = "BN-two-diseases.pgmx";
-			InputStream file = getClass().getClassLoader ().
-					getResourceAsStream (bayesNetworkName);
+			String bayesNetworkName = "DAN-3-test-problem.pgmx";
+			String path = "D://";
+			InputStream file = new FileInputStream(path + bayesNetworkName);
+
 
 			// Load the Bayesian network
-			PGMXReader pgmxReader = new PGMXReader();
-			ProbNet probNet = pgmxReader.loadProbNet(file, bayesNetworkName).getProbNet();
+			PGMXReader_0_2 pgmxReader = new PGMXReader_0_2();
+			ProbNet probNet = pgmxReader.loadProbNet(bayesNetworkName, file);
 
-
-			// Create an evidence case
-			// (An evidence case is composed of a set of findings)
-			EvidenceCase evidence = new EvidenceCase();
-
-			// The first finding we introduce is the presence
-			// of the symptom 
-			evidence.addFinding(probNet, "Symptom", "present");
-
-			// Create an instance of the inference algorithm
-			// In this example, we use the variable elimination algorithm
-			//InferenceAlgorithm variableElimination = new VariableElimination(probNet);
-
-
-			// Add the evidence to the algorithm
-			// The resolution of the network consists of finding the
-			// optimal policies. 
-			// In the case of a model that does not contain decision nodes
-			// (for example, a Bayesian network), there is no difference between
-			// pre-resolution and post-resolution evidence, but if the model
-			// contained decision nodes (for example, an influence diagram)
-			// evidence introduced before resolving the network is treated 
-			// differently from that introduce afterwards.
-			//variableElimination.setPreResolutionEvidence(evidence);
-
-			// We are interested in the posterior probabilities of the diseases
-			Variable disease1 = probNet.getVariable("Disease 1");
-			Variable disease2 = probNet.getVariable("Disease 2");
-			List<Variable> variablesOfInterest = Arrays.asList(disease1, disease2);
-
-			Propagation propagation = new VEPropagation(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
-
-
-			// Compute the posterior probabilities
-			//Map<Variable, TablePotential> posteriorProbabilities =
-			//		variableElimination.getProbsAndUtilities();
-
-			Map<Variable, TablePotential> posteriorProbabilities =
-					propagation.getPosteriorValues();
-
-			// Print the posterior probabilities on the standard output
-			printResults(evidence, variablesOfInterest, posteriorProbabilities);
-
-			// Add a new finding and do inference again
-			// (We see that the presence of the sign confirms the presence
-			// of Disease 1 with high probability and explains away Disease 2)
-			evidence.addFinding(probNet, "Sign", "present");
-
-			propagation = new VEPropagation(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
-
-			//posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
-			posteriorProbabilities = propagation.getPosteriorValues();
-
-
-			printResults(evidence, variablesOfInterest, posteriorProbabilities);
+			LogManager.getLogger(getClass()).debug("Network opened");
+//
+//
+//			// Create an evidence case
+//			// (An evidence case is composed of a set of findings)
+//			EvidenceCase evidence = new EvidenceCase();
+//
+//			// The first finding we introduce is the presence
+//			// of the symptom
+//			evidence.addFinding(probNet, "Symptom", "present");
+//
+//			// Create an instance of the inference algorithm
+//			// In this example, we use the variable elimination algorithm
+//			//InferenceAlgorithm variableElimination = new VariableElimination(probNet);
+//
+//
+//			// Add the evidence to the algorithm
+//			// The resolution of the network consists of finding the
+//			// optimal policies.
+//			// In the case of a model that does not contain decision nodes
+//			// (for example, a Bayesian network), there is no difference between
+//			// pre-resolution and post-resolution evidence, but if the model
+//			// contained decision nodes (for example, an influence diagram)
+//			// evidence introduced before resolving the network is treated
+//			// differently from that introduce afterwards.
+//			//variableElimination.setPreResolutionEvidence(evidence);
+//
+//			// We are interested in the posterior probabilities of the diseases
+//			Variable disease1 = probNet.getVariable("Disease 1");
+//			Variable disease2 = probNet.getVariable("Disease 2");
+//			List<Variable> variablesOfInterest = Arrays.asList(disease1, disease2);
+//
+//			Propagation propagation = new VEPropagation(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
+//
+//
+//			// Compute the posterior probabilities
+//			//Map<Variable, TablePotential> posteriorProbabilities =
+//			//		variableElimination.getProbsAndUtilities();
+//
+//			Map<Variable, TablePotential> posteriorProbabilities =
+//					propagation.getPosteriorValues();
+//
+//			// Print the posterior probabilities on the standard output
+//			printResults(evidence, variablesOfInterest, posteriorProbabilities);
+//
+//			// Add a new finding and do inference again
+//			// (We see that the presence of the sign confirms the presence
+//			// of Disease 1 with high probability and explains away Disease 2)
+//			evidence.addFinding(probNet, "Sign", "present");
+//
+//			propagation = new VEPropagation(probNet,variablesOfInterest,evidence,new EvidenceCase(),null);
+//
+//			//posteriorProbabilities = variableElimination.getProbsAndUtilities(variablesOfInterest);
+//			posteriorProbabilities = propagation.getPosteriorValues();
+//
+//
+//			printResults(evidence, variablesOfInterest, posteriorProbabilities);
 
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
