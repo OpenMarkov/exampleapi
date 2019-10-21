@@ -1,28 +1,21 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>org.openmarkov</groupId>
-        <artifactId>org.openmarkov</artifactId>
-        <version>0.3.0-SNAPSHOT</version>
-    </parent>
+	<parent>
+		<groupId>org.openmarkov</groupId>
+		<artifactId>org.openmarkov</artifactId>
+		<version>0.3.0-SNAPSHOT</version>
+	</parent>
 
-    <artifactId>org.openmarkov.exampleAPI</artifactId>
-    <version>${openmarkov.version}</version>
+	<artifactId>org.openmarkov.exampleAPI</artifactId>
+	<version>0.3.0-SNAPSHOT</version>
 
 	<dependencies>
 		<dependency>
-			<!-- The algorithm used for inference in this example -->
 			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.inference.tasks</artifactId>
-            <version>${openmarkov.version}</version>
-		</dependency>
-		<dependency>
-			<!-- The parser used to read the network BN-two-diseases.pgmx. -->
-			<!-- See http://www.cisiad.uned.es/ProbModelXML -->
-			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.io</artifactId>
-            <version>${openmarkov.version}</version>
+			<artifactId>org.openmarkov.full</artifactId>
+			<version>0.3.0-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
 
