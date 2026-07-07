@@ -1,21 +1,13 @@
 package org.openmarkov.exampleAPI;
 
 import org.apache.logging.log4j.LogManager;
-import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.io.ProbNetInfo;
 import org.openmarkov.core.model.network.EvidenceCase;
-import org.openmarkov.core.model.network.Finding;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.Util;
-import org.openmarkov.core.model.network.Variable;
-import org.openmarkov.core.model.network.potential.TablePotential;
-import org.openmarkov.inference.variableElimination.*;
-import org.openmarkov.inference.variableElimination.tasks.VEEvaluation;
-import org.openmarkov.io.probmodel.reader.PGMXReader_0_2;
+import org.openmarkov.inference.algorithm.variableElimination.tasks.VEEvaluation;
+import org.openmarkov.io.probmodel.reader.PGMXReader;
 
-import java.io.InputStream;
-import java.util.List;
-import java.util.Map;
+import java.net.URL;
 
 /** The repository org.openmarkov.exampleAPI, stored in
  * https://bitbucket.org/cisiad/org.openmarkov.exampleapi,
@@ -43,28 +35,19 @@ public class ExampleAPI {
 	// Constructor
 	public ExampleAPI() {
 		try {
-
-			/**
-			 *  Open a network from a file, path must containt the relative or absolute path to the file.
-			 */
-			// String networkName = "D:" + File.separator + "org.probmodelxml.networks" + File.separator + "mid" + File.separator + "BN-two-diseases.pgmx" ;
-			// InputStream file = new FileInputStream(path + bayesNetworkName);
-
-			/**
-			 * Open a file from a resource. In this example, the network is located in the resources folder of the Maven module.
-			 */
 			String networkName = "BN-two-diseases.pgmx";
-			InputStream file = getClass().getClassLoader().getResourceAsStream(networkName);
+			URL file = getClass().getClassLoader().getResource(networkName);
 
 			// Initialize the parser (0.2)
-			PGMXReader_0_2 pgmxReader = new PGMXReader_0_2();
+			
+			PGMXReader pgmxReader = new PGMXReader();
 			// Load the network info, stored in the file
-			ProbNetInfo probNetInfo = pgmxReader.loadProbNetInfo(networkName, file);
+			ProbNetInfo probNetInfo = pgmxReader.read(file);
 
 			// Load the network
-			ProbNet probNet = probNetInfo.getProbNet();
+			ProbNet probNet = probNetInfo.probNet();
 			// Load the evidence case
-			EvidenceCase preResolutionEvidence = probNetInfo.getEvidence().get(0);
+			EvidenceCase preResolutionEvidence = probNetInfo.evidence().get(0);
 
 			LogManager.getLogger(getClass()).debug("Network opened");
 
@@ -79,14 +62,10 @@ public class ExampleAPI {
 
 			VEEvaluation veEvaluation = new VEEvaluation(probNet);
 			veEvaluation.setPreResolutionEvidence(evidence);
-
-			/**
-			 * VEEvaluation allow to compute the global utility, probabiity and the optimal policies
-			 */
+			
 			veEvaluation.getUtility();
 			veEvaluation.getOptimalPolicies();
 			veEvaluation.getProbability();
-
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();

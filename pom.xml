@@ -1,22 +1,39 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-
-	<parent>
-		<groupId>org.openmarkov</groupId>
-		<artifactId>org.openmarkov</artifactId>
-		<version>0.3.0-SNAPSHOT</version>
-	</parent>
-
-	<artifactId>org.openmarkov.exampleAPI</artifactId>
+	<groupId>org.openmarkov</groupId>
+	<artifactId>exampleAPI</artifactId>
 	<version>0.3.0-SNAPSHOT</version>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!--<additionalparam>-Xdoclint:none</additionalparam>-->
+		<openmarkov.version>0.3.0-SNAPSHOT</openmarkov.version>
+		<maven.compiler.target>25</maven.compiler.target>
+		<maven.compiler.source>25</maven.compiler.source>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>jitpack.io</id>
+			<url>https://jitpack.io</url>
+		</repository>
+	</repositories>
 
 	<dependencies>
 		<dependency>
-			<groupId>org.openmarkov</groupId>
-			<artifactId>org.openmarkov.full</artifactId>
-			<version>0.3.0-SNAPSHOT</version>
+			<groupId>com.github.OpenMarkov.OpenMarkov</groupId>
+			<!--Depends on the IO module-->
+			<artifactId>io</artifactId>
+			<version>development-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.github.OpenMarkov.OpenMarkov</groupId>
+			<!--Depends on the Inference module-->
+			<artifactId>inference</artifactId>
+			<version>development-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
+
 
 </project>
